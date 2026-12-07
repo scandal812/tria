@@ -21,28 +21,40 @@ cookie.querySelector('button').addEventListener('click', () => {
   cookie.hidden = true;
 });
 
-// доводчик (только ПК): когда прокрутка остановилась рядом с началом блока, мягко доводим блок под шапку.
-// Посреди длинного блока ничего не делаем, поэтому залипнуть нельзя.
+// доводчик (только ПК): когда прокрутка остановилась рядом с началом блока, плавно доводим блок под шапку.
+// Тянем только вперёд по ходу прокрутки, посреди длинного блока молчим, любое движение колеса/клавиш/пальца отменяет доводку.
 const desk = matchMedia('(min-width: 901px) and (min-height: 600px) and (pointer: fine)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const blocks = [...document.querySelectorAll('.tri, .sec, .foot')];
-let idle, selfScroll = false, lastY = scrollY, dir = 1;
+const easeOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // мягкий старт и мягкое торможение
+let idle, anim = 0, gliding = false, lastY = scrollY, dir = 1;
+
+function glide(dist) {
+  const from = scrollY, start = performance.now(), dur = 900, id = ++anim;
+  gliding = true;
+  const step = (now) => {
+    if (id !== anim) return; // отменили
+    const t = Math.min(1, (now - start) / dur);
+    window.scrollTo({ top: from + dist * easeOut(t), behavior: 'instant' });
+    if (t < 1) requestAnimationFrame(step); else { gliding = false; lastY = scrollY; }
+  };
+  requestAnimationFrame(step);
+}
+const cancel = () => { anim++; gliding = false; clearTimeout(idle); };
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => addEventListener(ev, cancel, { passive: true }));
+
 addEventListener('scroll', () => {
   if (scrollY !== lastY) { dir = scrollY > lastY ? 1 : -1; lastY = scrollY; }
-  if (!desk.matches || calm.matches || selfScroll) return;
+  if (!desk.matches || calm.matches || gliding) return;
   clearTimeout(idle);
   idle = setTimeout(() => {
     const bar = document.querySelector('.bar').offsetHeight;
-    const zone = innerHeight * 0.2;
+    const zone = innerHeight * 0.18;
     let best = null;
     for (const b of blocks) {
       const d = b.getBoundingClientRect().top - bar;
-      // только впереди по ходу прокрутки: назад не тянем никогда
       if (d * dir > 2 && Math.abs(d) < zone && (best === null || Math.abs(d) < Math.abs(best))) best = d;
     }
-    if (best === null) return;
-    selfScroll = true;
-    scrollBy({ top: best, behavior: 'smooth' });
-    setTimeout(() => { selfScroll = false; }, 700);
-  }, 160);
+    if (best !== null) glide(best);
+  }, 260);
 }, { passive: true });
