@@ -72,7 +72,12 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Playfair", Georgia, serif; let
 .sec { padding: var(--s6) var(--pad); }
 /* каждый блок не ниже экрана: доехал до блока, и снизу не торчит следующий */
 @media (min-width: 901px) and (min-height: 600px) {
-  .sec { min-height: calc(100svh - var(--bar)); align-content: center; }
+  .sec { min-height: calc(100svh - var(--bar)); align-content: center; padding-block: var(--s5); }
+  /* фото в блоке по высоте экрана, чтобы блок целиком помещался под шапкой */
+  .rooms__photos { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 720px); }
+  .halls__photos { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 760px); }
+  .restaurant__photos { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 640px); }
+  .restaurant { align-items: center; }
   .sauna { display: flex; flex-direction: column; justify-content: center; padding-top: var(--s5); }
   .contacts { display: flex; flex-direction: column; justify-content: center; }
 }
