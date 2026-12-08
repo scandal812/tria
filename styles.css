@@ -139,29 +139,6 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 .cookie[hidden] { display: none; }
 .cookie a { text-decoration: underline; }
 
-/* окно брони */
-.book { margin: auto; width: min(460px, calc(100% - 2 * var(--s2))); max-height: calc(100svh - 2 * var(--s2)); padding: 0; border: 0; border-radius: var(--r); background: var(--cream); color: var(--ink); box-shadow: 0 32px 80px rgba(43, 33, 28, .35); }
-.book::backdrop { background: rgba(43, 33, 28, .45); }
-.book[open] { animation: book-in 600ms var(--ease); }
-@keyframes book-in { from { opacity: 0; transform: translateY(28px); filter: blur(14px); } }
-.book__form { position: relative; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4) var(--s4) var(--s3); }
-.book__close { position: absolute; top: var(--s2); right: var(--s2); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
-.book__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.book__lead { opacity: .75; font-size: 15px; max-width: 34ch; text-wrap: pretty; }
-.book__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
-.book__field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; opacity: .9; }
-.book__field input, .book__field select { min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid rgba(43, 33, 28, .35); border-radius: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
-.book__field input:focus-visible, .book__field select:focus-visible, .book__check input:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
-.book__trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.book__check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
-.book__check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--wine); flex: none; }
-.book__send { margin-top: var(--s1); }
-.book__note { font-size: 12px; line-height: 1.5; opacity: .68; }
-.book__note a { text-decoration: underline; }
-.book__status:empty { display: none; }
-.book__status { font-size: 14px; color: var(--wine); }
-.book__status a { white-space: nowrap; text-decoration: underline; }
-
 /* появление: первый экран лесенкой, секции при прокрутке */
 .js .rise, .js .reveal, .js .tri__text { opacity: 0; transform: translateY(28px); filter: blur(14px); }
 .is-in .rise, .is-in .tri__text, .reveal.is-in { opacity: 1; transform: none; filter: blur(0); transition: opacity 900ms var(--ease) var(--d, 0ms), transform 900ms var(--ease) var(--d, 0ms), filter 900ms var(--ease) var(--d, 0ms); }

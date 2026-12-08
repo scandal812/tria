@@ -58,38 +58,3 @@ addEventListener('scroll', () => {
     if (best !== null) glide(best);
   }, 260);
 }, { passive: true });
-
-// бронь: кнопки «Забронировать номер» открывают окно; без JS ссылка просто звонит
-const book = document.getElementById('booking');
-const form = book.querySelector('form');
-const status = form.querySelector('.book__status');
-const today = new Date().toISOString().slice(0, 10);
-form.from.min = form.to.min = today;
-form.from.addEventListener('change', () => { form.to.min = form.from.value || today; });
-document.querySelectorAll('[data-book]').forEach((a) => a.addEventListener('click', (e) => {
-  e.preventDefault();
-  book.showModal();
-  if (typeof ym === 'function') ym(114939764, 'reachGoal', 'book_open');
-}));
-book.querySelector('.book__close').addEventListener('click', () => book.close());
-book.addEventListener('click', (e) => { if (e.target === book) book.close(); }); // клик по фону
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (form.to.value <= form.from.value) { status.textContent = 'Дата выезда должна быть позже заезда.'; return; }
-  const send = form.querySelector('.book__send');
-  send.disabled = true;
-  status.textContent = 'Отправляем…';
-  try {
-    const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error);
-    form.reset();
-    status.textContent = 'Заявка у нас. Администратор перезвонит и подтвердит бронь.';
-    if (typeof ym === 'function') ym(114939764, 'reachGoal', 'book_sent');
-  } catch (err) {
-    status.innerHTML = 'Не получилось отправить. Позвоните нам: <a href="tel:+79217167572">+7&nbsp;921&nbsp;716-75-72</a>';
-  } finally {
-    send.disabled = false;
-  }
-});
