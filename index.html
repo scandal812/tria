@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ТриА — гостиница, ресторан «Мясной дом» и залы для банкетов в Вологде</title>
 <meta name="description" content="Гостиничный комплекс «ТриА» на Пошехонском шоссе, 37: гостиница у кольцевой, ресторан «Мясной дом», залы для банкетов до 150 гостей, сауна с бассейном.">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Yandex.Metrika counter. shortcut: на демо грузится без согласия; на боевом сайте запускать только после «Принять» в cookie-баннере (152-ФЗ) -->
 <script type="text/javascript">
@@ -41,7 +41,7 @@
       <span class="info__value">+7&nbsp;921&nbsp;716-75-72</span>
     </a>
   </div>
-  <a class="btn btn--solid bar__cta rise" href="tel:+79217167572"><span class="btn__fill"></span><span class="btn__label">Забронировать номер</span></a>
+  <a class="btn btn--solid bar__cta rise" href="tel:+79217167572" data-book><span class="btn__fill"></span><span class="btn__label">Забронировать номер</span></a>
 </header>
 
 <main id="top">
@@ -69,7 +69,7 @@
       <h2>Отдохнуть<br>с&nbsp;дороги</h2>
       <p class="lead">Гостиница у&nbsp;кольцевой дороги на&nbsp;Пошехонском шоссе, в&nbsp;500&nbsp;метрах от&nbsp;Бывалово. Рядом областные больницы, ТРЦ «Мармелад» и&nbsp;АЗС. Большая парковка, заселение круглосуточно, утром можно позавтракать в&nbsp;ресторане.</p>
       <div class="cta" id="book">
-        <a class="btn btn--solid" href="tel:+79217167572"><span class="btn__fill"></span><span class="btn__label">Забронировать номер</span></a>
+        <a class="btn btn--solid" href="tel:+79217167572" data-book><span class="btn__fill"></span><span class="btn__label">Забронировать номер</span></a>
         <span class="cta__note">Номера от&nbsp;4&nbsp;000&nbsp;₽ за&nbsp;ночь, подберём на&nbsp;ваши даты</span>
       </div>
     </div>
@@ -163,11 +163,32 @@
   <a href="politika.html">Политика обработки персональных данных</a>
 </footer>
 
+<!-- заявка на бронь: уходит письмом на почту гостиницы (send.php), как на старом сайте -->
+<dialog class="book" id="booking" aria-labelledby="book-title">
+  <form class="book__form" action="send.php" method="post">
+    <button class="book__close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="book-title">Бронь номера</h3>
+    <p class="book__lead">Оставьте даты и&nbsp;телефон, администратор перезвонит и&nbsp;подтвердит бронь.</p>
+    <label class="book__field">Имя<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label class="book__field">Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+7"></label>
+    <div class="book__row">
+      <label class="book__field">Заезд<input name="from" type="date" required></label>
+      <label class="book__field">Выезд<input name="to" type="date" required></label>
+    </div>
+    <label class="book__field">Гостей<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4 и больше</option></select></label>
+    <input class="book__trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="book__check"><input type="checkbox" name="consent" required><span>Согласен на&nbsp;обработку персональных данных</span></label>
+    <button class="btn btn--solid book__send" type="submit"><span class="btn__fill"></span><span class="btn__label">Забронировать на&nbsp;эти даты</span></button>
+    <p class="book__note">Нажимая кнопку, я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="politika.html" target="_blank">Политикой</a>. Без&nbsp;предоплаты на&nbsp;сайте.</p>
+    <p class="book__status" role="status"></p>
+  </form>
+</dialog>
+
 <div class="cookie" role="dialog" aria-label="Cookie" hidden>
   <p>Сайт использует cookie, чтобы считать посещения. Подробнее в&nbsp;<a href="politika.html">политике</a>.</p>
   <button class="btn btn--solid" type="button"><span class="btn__fill"></span><span class="btn__label">Принять</span></button>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
