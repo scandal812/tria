@@ -11,7 +11,7 @@
   --ink: #2b211c;
   --wine: #7a1f2b;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --pad: clamp(24px, 6vw, 112px);
+  --pad: clamp(16px, 2.5vw, 40px);
   --gap: clamp(10px, 1.2vw, 18px);
   --r: clamp(14px, 1.4vw, 22px);
   --bar: 96px;
