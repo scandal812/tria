@@ -9,7 +9,9 @@
   --ink: #2b211c;
   --wine: #7a1f2b;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --pad: clamp(20px, 4vw, 64px);
+  --pad: clamp(24px, 6vw, 112px);
+  --gap: clamp(10px, 1.2vw, 18px);
+  --r: clamp(14px, 1.4vw, 22px);
   --bar: 96px;
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 120px;
 }
@@ -20,6 +22,8 @@ body { background: var(--cream); color: var(--ink); font: 400 clamp(15px, 1.1vw,
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
+/* скругление фото: просьба босса 08.12, отступ от IMG-04 */
+.rooms__photos img, .spa img, .restaurant__photos img, .halls__photos img { border-radius: var(--r); }
 
 h2 { font: 400 clamp(2.4rem, 5.2vw, 5rem)/0.92 "Playfair", Georgia, serif; letter-spacing: -0.03em; text-wrap: balance; hyphens: none; }
 h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Playfair", Georgia, serif; letter-spacing: -0.02em; }
@@ -39,10 +43,10 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Playfair", Georgia, serif; let
 .info__value { font-size: 16px; line-height: 1.3; }
 
 /* первый экран: три полосы */
-.tri { display: flex; gap: 3px; height: calc(100svh - var(--bar)); min-height: 480px; background: var(--cream); }
-.tri__p { position: relative; flex: 1 1 0; overflow: hidden; color: var(--cream); transition: flex-grow 800ms var(--ease); }
+.tri { display: flex; gap: var(--gap); padding: 0 var(--pad) var(--gap); height: calc(100svh - var(--bar)); min-height: 480px; background: var(--cream); }
+.tri__p { position: relative; flex: 1 1 0; overflow: hidden; border-radius: var(--r); color: var(--cream); transition: flex-grow 800ms var(--ease); }
 .tri__p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
-.tri__text { position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: var(--s3) clamp(20px, 2.4vw, 36px) var(--s3); background: var(--cream); color: var(--ink); }
+.tri__text { position: absolute; left: 0; bottom: 0; border-top-right-radius: var(--r); display: flex; flex-direction: column; gap: 6px; padding: var(--s3) clamp(20px, 2.4vw, 36px) var(--s3); background: var(--cream); color: var(--ink); }
 .tri__title { font: 400 clamp(2.2rem, 3.4vw, 3.8rem)/0.9 "Playfair", Georgia, serif; letter-spacing: -0.035em; }
 .tri__sub { font-size: 14px; opacity: .7; }
 @media (hover: hover) and (pointer: fine) {
@@ -84,7 +88,7 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Playfair", Georgia, serif; let
 .sec__head { display: flex; flex-direction: column; gap: var(--s3); }
 
 .rooms { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; }
-.rooms__photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; height: min(78vh, 720px); }
+.rooms__photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); height: min(78vh, 720px); }
 .rooms__photos img { width: 100%; height: 100%; object-fit: cover; }
 .rooms__big { grid-row: span 2; }
 .quote { grid-column: 1 / -1; max-width: 62ch; margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid rgba(43, 33, 28, .18); }
@@ -94,18 +98,18 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Playfair", Georgia, serif; let
 .star { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 
 .sauna { padding-top: var(--s4); }
-.spa { display: grid; grid-template-columns: 6fr 3fr 4fr; gap: 3px; }
+.spa { display: grid; grid-template-columns: 6fr 3fr 4fr; gap: var(--gap); }
 .spa img { width: 100%; height: min(60vh, 520px); object-fit: cover; }
 .spa__text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s2); padding: var(--s4) 0 0 var(--s4); }
 .spa__text p { opacity: .75; max-width: 34ch; }
 
 .restaurant { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s5); align-items: end; background: var(--ink); color: var(--cream); }
-.restaurant__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; height: min(72vh, 640px); }
+.restaurant__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); height: min(72vh, 640px); }
 .restaurant__photos img { width: 100%; height: 100%; object-fit: cover; }
 .restaurant .cta__note { opacity: .7; }
 
 .halls { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; }
-.halls__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); gap: 3px; height: min(82vh, 760px); }
+.halls__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap); height: min(82vh, 760px); }
 .halls__photos img { width: 100%; height: 100%; object-fit: cover; }
 .halls__big { grid-column: span 2; object-position: 60% 100%; }
 
