@@ -26,6 +26,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--wine); outline-
 img { display: block; max-width: 100%; }
 /* скругление фото: просьба босса 08.12, отступ от IMG-04 */
 .rooms__photos img, .spa img, .restaurant__photos img, .halls__photos img { border-radius: var(--r); }
+/* мягкая тёплая тень на светлых блоках (вариант 2, выбрал босс 08.12); в ресторане на тёмном не видна, на первом экране не нужна */
+.rooms__photos img, .spa img, .halls__photos img { box-shadow: 0 2px 4px rgba(60, 30, 20, .06), 0 12px 24px rgba(60, 30, 20, .10), 0 32px 64px rgba(60, 30, 20, .14); }
 
 h2 { font: 400 clamp(2.4rem, 5.2vw, 5rem)/0.92 "Lora", Georgia, serif; letter-spacing: -0.03em; text-wrap: balance; hyphens: none; }
 h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-spacing: -0.02em; }
