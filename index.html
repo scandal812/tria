@@ -6,6 +6,49 @@
 <title>ТриА — гостиница, ресторан «Мясной дом» и залы для банкетов в Вологде</title>
 <meta name="description" content="Гостиничный комплекс «ТриА» на Пошехонском шоссе, 37: гостиница у кольцевой, ресторан «Мясной дом», залы для банкетов до 150 гостей, сауна с бассейном.">
 <link rel="stylesheet" href="styles.css?v=8">
+<!-- shortcut: url и image на hotel-tria.ru; если переезд на новый домен — поменять тут, в robots.txt и sitemap.xml -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Hotel",
+      "@id": "https://hotel-tria.ru/#hotel",
+      "name": "Гостиничный комплекс «ТриА»",
+      "url": "https://hotel-tria.ru/",
+      "image": "https://hotel-tria.ru/assets/photos/facade.webp",
+      "description": "Гостиница у кольцевой дороги в Вологде, ресторан «Мясной дом», залы для банкетов до 150 гостей, сауна с бассейном.",
+      "telephone": "+7 921 716-75-72",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Пошехонское шоссе, 37",
+        "addressLocality": "Вологда",
+        "addressCountry": "RU"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 59.186919, "longitude": 39.854716 },
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Бассейн", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Сауна", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Ресторан", "value": true }
+      ],
+      "sameAs": ["https://vk.ru/hotel_tria"]
+    },
+    {
+      "@type": "Restaurant",
+      "name": "Мясной дом",
+      "url": "https://hotel-tria.ru/#restaurant",
+      "telephone": "+7 921 716-75-71",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Пошехонское шоссе, 37",
+        "addressLocality": "Вологда",
+        "addressCountry": "RU"
+      },
+      "containedInPlace": { "@id": "https://hotel-tria.ru/#hotel" }
+    }
+  ]
+}
+</script>
 <script>document.documentElement.classList.add('js')</script>
 <!-- Yandex.Metrika counter. shortcut: на демо грузится без согласия; на боевом сайте запускать только после «Принять» в cookie-баннере (152-ФЗ) -->
 <script type="text/javascript">
