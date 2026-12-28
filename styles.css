@@ -78,17 +78,6 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 
 /* секции */
 .sec { padding: var(--s6) var(--pad); }
-/* каждый блок не ниже экрана: доехал до блока, и снизу не торчит следующий */
-@media (min-width: 901px) and (min-height: 600px) {
-  .sec { min-height: calc(100svh - var(--bar)); align-content: center; padding-block: var(--s5); }
-  /* фото в блоке по высоте экрана, чтобы блок целиком помещался под шапкой */
-  .rooms__photos { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 720px); }
-  .halls__photos { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 760px); }
-  .restaurant__photos { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 640px); }
-  .restaurant { align-items: center; }
-  .sauna { display: flex; flex-direction: column; justify-content: center; padding-top: var(--s5); }
-  .map { height: min(calc(100svh - var(--bar) - 2 * var(--s5)), 640px); }
-}
 .sec__head { display: flex; flex-direction: column; gap: var(--s3); }
 
 .rooms { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; }
@@ -182,6 +171,44 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+
+/* ПК: каждый блок ровно в экран под шапкой, фото забирают высоту, что осталась от текста.
+   Стоит после обычных правил блоков, иначе они его перебивают */
+@media (min-width: 901px) and (min-height: 600px) {
+  :root { --v: clamp(16px, 4.6vh, 56px); --g: clamp(12px, 3vh, 36px); }
+  .sec { height: calc(100svh - var(--bar)); padding-block: var(--v); }
+  .sec h2 { font-size: min(clamp(2.4rem, 5.2vw, 5rem), 9.5vh); }
+  .sec__head { gap: clamp(10px, 2.4vh, 24px); }
+  .sec .cta { margin-top: clamp(0px, 1.4vh, 24px); }
+  .rooms__photos, .halls__photos, .restaurant__photos, .map { height: 100%; min-height: 0; }
+
+  .rooms { grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--g); }
+  .quote, .have { margin-top: 0; padding-top: clamp(10px, 2vh, 24px); }
+  .quote { align-self: stretch; }
+  .quote blockquote { font-size: clamp(1rem, min(1.35vw, 2.5vh), 1.5rem); }
+  .quote figcaption { margin-top: var(--s1); }
+  .have h3 { font-size: clamp(1.2rem, min(1.7vw, 3.2vh), 1.9rem); }
+  .have ul { grid-template-columns: repeat(4, 1fr); column-gap: var(--s3); margin-top: var(--s1); }
+  .have li { padding: clamp(5px, 1.1vh, 11px) 0; font-size: 15px; }
+
+  .prices { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--g); }
+  .prices__list { grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--g); margin-top: 0; }
+  .room { display: flex; flex-direction: column; min-height: 0; }
+  .room img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; object-position: 30% 70%; margin-bottom: clamp(10px, 2vh, 24px); }
+  .room__what { margin-top: 4px; }
+  .room:not(:has(img)) { padding-top: clamp(8px, 1.6vh, 16px); }
+  .prices__note { max-width: none; margin-top: 0; }
+
+  .sauna { display: grid; align-items: center; }
+  .spa img { height: min(calc(100svh - var(--bar) - 2 * var(--v)), 600px); }
+  .spa__text { padding-top: 0; }
+
+  .restaurant { grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--g); align-items: center; }
+  .menu li { padding: clamp(6px, 1.35vh, 14px) 0; }
+  .restaurant .lead { max-width: none; }
+
+  .contacts__grid { gap: var(--g) var(--s3); margin: var(--g) 0; }
 }
 
 /* планшет и телефон */
