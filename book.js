@@ -12,7 +12,7 @@ s.onload = () => {
     hooks: { onError: (e) => console.error('Контур', e) },
   });
   HotelWidget.add({ type: 'bookingForm', inline: true, appearance: { container: 'book-form' } });
-  HotelWidget.add({ type: 'roomsList', appearance: { container: 'book-rooms' } });
+  // список номеров (roomsList) не ставим: его кнопки не помнят даты из формы и спрашивают их заново
 };
 document.head.append(s);
 
