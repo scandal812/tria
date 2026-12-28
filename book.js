@@ -24,5 +24,40 @@ new MutationObserver((_, mo) => {
   clearTimeout(late); wait.hidden = true; mo.disconnect();
 }).observe(form, { childList: true, subtree: true });
 
+// какой номер гость выбрал на главной и как этот номер называется в списке Контура.
+// Переименуют номера в Контуре: поправить тут
+const rooms = {
+  odno: ['Одноместный', '«Одноместный номер стандарт»'],
+  dvuh: ['Двухместный', '«Двухместный номер стандарт», с одной кроватью или с двумя'],
+  treh: ['Трёхместный', '«Трехместный номер», с одной кроватью или с двумя'],
+  chetyre: ['Четырёхместный', '«Четырехместный номер стандарт», с одной кроватью или с двумя'],
+  family: ['Семейный', '«Семейный номер с детской кроваткой»'],
+  junior: ['Полулюкс', '«Полулюкс»'],
+  lux: ['Люкс', '«Номер Люкс»'],
+  lux2: ['Люкс, 2 комнаты', '«Номер Люкс Двухкомнатный»'],
+};
+const key = new URLSearchParams(location.search).get('room');
+if (Object.hasOwn(rooms, key ?? '')) {
+  const note = document.getElementById('book-room');
+  const name = document.createElement('b');
+  name.textContent = `Вы выбрали: ${rooms[key][0]}.`;
+  note.append(name, ` Укажите даты и найдите в списке ${rooms[key][1]}.`);
+  note.hidden = false;
+}
+
+// «Назад» закрывает окно со списком номеров, а не уводит со страницы
+const crosses = () => document.querySelectorAll('[data-tid="modal-close"]');
+let held = false;
+new MutationObserver(() => {
+  const open = crosses().length > 0;
+  if (open && !held) { held = true; history.pushState(null, ''); }
+  if (!open && held) { held = false; history.back(); }
+}).observe(document.body, { childList: true, subtree: true });
+addEventListener('popstate', () => {
+  if (!held) return;
+  held = false;
+  [...crosses()].pop()?.click();
+});
+
 // меню на телефоне: закрываем по Esc
 document.querySelector('.sheet').addEventListener('keydown', (e) => { if (e.key === 'Escape') e.currentTarget.open = false; });
