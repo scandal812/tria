@@ -198,7 +198,7 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 
 .book__room { max-width: 62ch; margin-bottom: var(--s3); text-wrap: pretty; }
 .book__room b { font-weight: 400; color: var(--wine); }
-.book__mark { margin: var(--s2) 0; padding: 12px 18px; scroll-margin-top: 80px; border-radius: 14px; background: var(--wine); color: var(--cream); font: 400 16px/1.4 "Golos", system-ui, sans-serif; }
+.book__mark { margin: var(--s2) 0; padding: 12px 18px; border-radius: 14px; background: var(--wine); color: var(--cream); font: 400 16px/1.4 "Golos", system-ui, sans-serif; }
 
 /* политика: длинный текст */
 .doc { max-width: 860px; padding: var(--s4) var(--pad) var(--s5); }

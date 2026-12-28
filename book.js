@@ -45,31 +45,13 @@ if (picked) {
   note.append(name, ' Укажите даты, и\u00a0мы покажем его в\u00a0списке.');
   note.hidden = false;
 
-  // список открылся: ставим метку над выбранным номером и прокручиваем к нему.
+  // список открылся: выбранный номер ставим первым, над ним метка.
   // Занятые номера Контур молча убирает, поэтому про занятый пишем сами
   const anyRoom = /^(Номер |Одноместн|Двухместн|Тр[её]хместн|Четыр[её]хместн|Семейн|Полулюкс)/;
   const mark = document.createElement('p');
   mark.className = 'book__mark';
   mark.setAttribute('role', 'status');
-  let shown = '', queued = false, timer;
-
-  // Контур после открытия сам прокручивает список наверх (около 1,4 с), поэтому ждём, потом едем к метке
-  // и проверяем, что доехали. Гость начал листать сам: не мешаем
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const stop = () => clearInterval(timer);
-  const bring = () => {
-    stop();
-    let last, tick = 0;
-    timer = setInterval(() => {
-      if (++tick < 10) return;
-      const top = mark.getBoundingClientRect().top;
-      if (top === last && Math.abs(top - 80) > 40) mark.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-      last = top;
-      if (tick > 30) stop();
-    }, 150);
-  };
-  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((ev) => addEventListener(ev, stop, { capture: true, passive: true }));
-
+  let shown = '', queued = false, moved = [];
   const find = () => {
     queued = false;
     const list = document.querySelector('[data-tid="modal-content"]');
@@ -78,7 +60,8 @@ if (picked) {
     if (now === shown) return;
     shown = now;
     mark.remove();
-    stop();
+    moved.forEach((e) => { e.style.order = ''; });
+    moved = [];
     if (!names.length) return;
     const by = (re) => re && names.find((e) => re.test(e.textContent.trim()));
     const exact = by(picked[1]), similar = exact ? null : by(picked[2]);
@@ -89,7 +72,14 @@ if (picked) {
     const alone = (e) => names.filter((n) => e.contains(n)).length === 1 && !/Проверить наличие/.test(e.textContent);
     while (alone(card.parentElement)) card = card.parentElement;
     card.before(mark);
-    if (exact || similar) bring();
+    if (!exact && !similar) return;
+    // переставляем только на вид (order): сами карточки принадлежат Контуру, двигать их в коде нельзя
+    const box = card.parentElement;
+    box.style.display = 'flex';
+    box.style.flexDirection = 'column';
+    moved = [...box.children];
+    const first = moved.findIndex((e) => e.contains(names[0]));
+    moved.forEach((e, n) => { e.style.order = e === mark || e === card ? 1 : n < first ? 0 : 2; });
   };
   new MutationObserver(() => {
     if (!queued) { queued = true; requestAnimationFrame(find); }
