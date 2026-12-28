@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ТриА — гостиница, ресторан «Мясной дом» и залы для банкетов в Вологде</title>
 <meta name="description" content="Гостиничный комплекс «ТриА» на Пошехонском шоссе, 37: гостиница у кольцевой, ресторан «Мясной дом», залы для банкетов до 150 гостей, сауна с бассейном.">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <!-- shortcut: og:url, og:image и адреса ниже на hotel-tria.ru; если переезд на новый домен — поменять тут, в robots.txt и sitemap.xml -->
@@ -94,7 +94,25 @@
       <span class="info__value">+7&nbsp;921&nbsp;716-75-72</span>
     </a>
   </div>
-  <a class="btn btn--solid bar__cta rise" href="tel:+79217167572"><span class="btn__fill"></span><span class="btn__label">Забронировать номер</span></a>
+  <a class="btn btn--solid bar__cta rise" href="tel:+79217167572"><span class="btn__fill"></span><span class="btn__label">Забронировать<span class="bar__word"> номер</span></span></a>
+  <details class="sheet">
+    <summary class="sheet__btn rise" aria-label="Меню"><span></span><span></span></summary>
+    <div class="sheet__panel">
+      <nav class="sheet__nav" aria-label="Меню">
+        <a href="#rooms">Гостиница</a>
+        <a href="#prices">Номера и&nbsp;цены</a>
+        <a href="#sauna">Сауна</a>
+        <a href="#restaurant">Ресторан</a>
+        <a href="#halls">Залы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="sheet__info">
+        <a class="info" href="tel:+79217167572"><span class="info__label">Гостиница, круглосуточно</span><span class="info__value">+7&nbsp;921&nbsp;716-75-72</span></a>
+        <a class="info" href="tel:+79217167571"><span class="info__label">Ресторан и&nbsp;банкеты</span><span class="info__value">+7&nbsp;921&nbsp;716-75-71</span></a>
+        <a class="info" href="https://yandex.ru/maps/?rtext=~59.186919,39.854716" target="_blank" rel="noopener"><span class="info__label">Как доехать</span><span class="info__value">Пошехонское шоссе,&nbsp;37</span></a>
+      </div>
+    </div>
+  </details>
 </header>
 
 <main id="top">
@@ -147,52 +165,76 @@
   <section class="sec prices" id="prices">
     <div class="prices__head reveal">
       <h2>Номера и&nbsp;цены</h2>
-      <a class="btn btn--solid" href="tel:+79217167572"><span class="btn__fill"></span><span class="btn__label">Забронировать номер</span></a>
     </div>
+    <!-- shortcut: кнопки номеров звонят в гостиницу; когда Алёна пришлёт код Контура, заменить tel: на бронь -->
     <ul class="prices__list reveal">
       <li class="room">
         <img src="assets/photos/room-1.webp" alt="Номер с двуспальной кроватью и окном" width="1271" height="846" loading="lazy">
         <div class="room__top"><h3>Одноместный</h3><span class="room__price">3&nbsp;000&nbsp;₽</span></div>
         <p class="room__what">Двуспальная кровать</p>
-        <p class="room__food">Цена за&nbsp;одного, с&nbsp;завтраком 3&nbsp;350&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;одного,<br>с&nbsp;завтраком 3&nbsp;350&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Одноместный"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <img src="assets/photos/room-twin.webp" alt="Номер с двумя раздельными кроватями и телевизором" width="1271" height="846" loading="lazy">
         <div class="room__top"><h3>Двухместный</h3><span class="room__price">3&nbsp;700&nbsp;₽</span></div>
         <p class="room__what">Одна кровать или&nbsp;две</p>
-        <p class="room__food">Цена за&nbsp;двоих, с&nbsp;завтраком 4&nbsp;400&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;двоих,<br>с&nbsp;завтраком 4&nbsp;400&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Двухместный"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <img src="assets/photos/room-sofa.webp" alt="Номер с двумя кроватями и диваном" width="1271" height="846" loading="lazy">
         <div class="room__top"><h3>Трёхместный</h3><span class="room__price">4&nbsp;300&nbsp;₽</span></div>
         <p class="room__what">Одна кровать или&nbsp;две, раскладной диван</p>
-        <p class="room__food">Цена за&nbsp;троих, с&nbsp;завтраком 5&nbsp;350&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;троих,<br>с&nbsp;завтраком 5&nbsp;350&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Трёхместный"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <img src="assets/photos/room-3.webp" alt="Бордовый номер с двуспальной кроватью и бархатным диваном" width="1280" height="853" loading="lazy">
         <div class="room__top"><h3>Полулюкс</h3><span class="room__price">5&nbsp;500&nbsp;₽</span></div>
         <p class="room__what">Двуспальная кровать и&nbsp;диван</p>
-        <p class="room__food">Цена за&nbsp;двоих, с&nbsp;завтраком 6&nbsp;200&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;двоих,<br>с&nbsp;завтраком 6&nbsp;200&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Полулюкс"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <div class="room__top"><h3>Четырёхместный</h3><span class="room__price">4&nbsp;900&nbsp;₽</span></div>
         <p class="room__what">Одна кровать или&nbsp;две, двухместный диван</p>
-        <p class="room__food">Цена за&nbsp;четверых, с&nbsp;завтраком 6&nbsp;300&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;четверых,<br>с&nbsp;завтраком 6&nbsp;300&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Четырёхместный"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <div class="room__top"><h3>Семейный</h3><span class="room__price">5&nbsp;300&nbsp;₽</span></div>
         <p class="room__what">Диван, детская кроватка и&nbsp;стульчик для кормления</p>
-        <p class="room__food">Цена за&nbsp;троих, с&nbsp;завтраком 6&nbsp;350&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;троих,<br>с&nbsp;завтраком 6&nbsp;350&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Семейный"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <div class="room__top"><h3>Люкс</h3><span class="room__price">5&nbsp;700&nbsp;₽</span></div>
         <p class="room__what">Кровать с&nbsp;подсветкой, ретродиван, халаты по&nbsp;просьбе</p>
-        <p class="room__food">Цена за&nbsp;двоих, с&nbsp;завтраком 6&nbsp;400&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;двоих,<br>с&nbsp;завтраком 6&nbsp;400&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Люкс"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
       <li class="room">
         <div class="room__top"><h3>Люкс, 2&nbsp;комнаты</h3><span class="room__price">8&nbsp;000&nbsp;₽</span></div>
         <p class="room__what">Джакузи и&nbsp;халаты. Вшестером 12&nbsp;000&nbsp;₽</p>
-        <p class="room__food">Цена за&nbsp;двоих, с&nbsp;завтраком 8&nbsp;700&nbsp;₽</p>
+        <div class="room__foot">
+          <p class="room__food">Цена за&nbsp;двоих,<br>с&nbsp;завтраком 8&nbsp;700&nbsp;₽</p>
+          <a class="btn btn--line room__btn" href="tel:+79217167572" aria-label="Забронировать: Люкс, 2 комнаты"><span class="btn__fill"></span><span class="btn__label">Забронировать</span></a>
+        </div>
       </li>
     </ul>
     <p class="prices__note">Крупно указана цена номера в&nbsp;сутки без&nbsp;завтрака, за&nbsp;дополнительных гостей доплата. Дети до&nbsp;5&nbsp;лет живут бесплатно. С&nbsp;кошкой или&nbsp;собакой можно: 700&nbsp;₽ и&nbsp;депозит 2&nbsp;000&nbsp;₽, вернём при&nbsp;выезде, если всё цело.</p>
@@ -220,7 +262,7 @@
   <section class="sec restaurant" id="restaurant">
     <div class="restaurant__photos reveal">
       <img src="assets/photos/grill.webp" alt="Мясо с мангала на деревянной доске" width="1100" height="1467" loading="lazy">
-      <img src="assets/photos/steak.webp" alt="Стейк на доске со специями" width="1100" height="1467" loading="lazy">
+      <img class="restaurant__steak" src="assets/photos/steak.webp" alt="Стейк на доске со специями" width="1100" height="1467" loading="lazy">
       <img src="assets/photos/plate.webp" alt="Сырная и мясная тарелка с вином" width="1100" height="1500" loading="lazy">
     </div>
     <div class="sec__head reveal">
@@ -300,6 +342,8 @@
   <span class="logo">Три<i>А</i></span>
   <p>Гостиничный комплекс «ТриА», Вологда, Пошехонское шоссе,&nbsp;37</p>
   <p class="foot__req">ООО «Юр-Нар», ИНН&nbsp;3525224197, ОГРН&nbsp;1093525007124</p>
+  <!-- со старого сайта, актуальность подтверждает Алёна -->
+  <p>Номер реестровой записи: C352024018887</p>
   <nav class="foot__nav" aria-label="Разделы">
     <a href="#rooms">Номера</a><a href="#sauna">Сауна</a><a href="#restaurant">Ресторан</a><a href="#halls">Залы</a><a href="#contacts">Контакты</a>
   </nav>
@@ -311,6 +355,6 @@
   <button class="btn btn--solid" type="button"><span class="btn__fill"></span><span class="btn__label">Принять</span></button>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

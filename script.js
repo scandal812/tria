@@ -11,6 +11,14 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -12% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
+// меню на телефоне: открывает сам <details>, тут только закрытие (по ссылке, Esc, уходу фокуса)
+const sheet = document.querySelector('.sheet');
+sheet.addEventListener('click', (e) => { if (e.target.closest('a')) sheet.open = false; });
+sheet.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sheet.open) { sheet.open = false; sheet.querySelector('summary').focus(); }
+});
+sheet.addEventListener('focusout', (e) => { if (e.relatedTarget && !sheet.contains(e.relatedTarget)) sheet.open = false; });
+
 // cookie: показываем, пока не нажали «Принять»
 const cookie = document.querySelector('.cookie');
 try {
