@@ -1,0 +1,28 @@
+// окошко брони Контур.Отеля. Работает только на адресах, вписанных в Контуре (раздел «Сайт»)
+const wait = document.getElementById('book-wait');
+const fail = () => { wait.hidden = false; wait.innerHTML = 'Онлайн-бронь сейчас не открылась. Позвоните, подберём номер: <a href="tel:+79217167572">+7&nbsp;921&nbsp;716-75-72</a>'; };
+
+const s = document.createElement('script');
+s.src = 'https://bookonline24.ru/widget.js';
+s.onerror = fail;
+s.onload = () => {
+  HotelWidget.init({
+    hotelId: '0b7951cf-2c99-481e-8b6c-2488df7eb117',
+    version: '2',
+    hooks: { onError: (e) => console.error('Контур', e) },
+  });
+  HotelWidget.add({ type: 'bookingForm', inline: true, appearance: { container: 'book-form' } });
+  HotelWidget.add({ type: 'roomsList', appearance: { container: 'book-rooms' } });
+};
+document.head.append(s);
+
+// окошко появилось: убираем «Загружаем»; за 15 секунд не появилось: показываем телефон
+const form = document.getElementById('book-form');
+const late = setTimeout(fail, 15000);
+new MutationObserver((_, mo) => {
+  if (!form.querySelector('button')) return;
+  clearTimeout(late); wait.hidden = true; mo.disconnect();
+}).observe(form, { childList: true, subtree: true });
+
+// меню на телефоне: закрываем по Esc
+document.querySelector('.sheet').addEventListener('keydown', (e) => { if (e.key === 'Escape') e.currentTarget.open = false; });
