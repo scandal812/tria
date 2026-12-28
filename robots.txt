@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /_варианты/
 Disallow: /_исходники/
 
-Sitemap: https://hotel-tria.ru/sitemap.xml
+Sitemap: https://hoteltria.ru/sitemap.xml

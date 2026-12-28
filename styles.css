@@ -115,13 +115,13 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 .prices__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 .prices__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4) var(--s3); margin-top: var(--s4); padding: 0; list-style: none; }
 .room img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 50%; margin-bottom: var(--s3); }
-.room__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); }
+.room__top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.room__sofa { --x: 88%; }
 .room h3 { font-size: clamp(1.25rem, 1.6vw, 1.6rem); }
 .room__price { font-size: clamp(1.05rem, 1.25vw, 1.25rem); white-space: nowrap; color: var(--wine); font-variant-numeric: lining-nums tabular-nums; }
 .room__what { margin-top: var(--s1); font-size: 15px; line-height: 1.45; opacity: .75; text-wrap: balance; }
 .room__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s1); margin-top: auto; padding-top: 6px; }
 .room__food { font-size: 14px; line-height: 1.4; opacity: .68; }
-.room:not(:has(img)) { padding-top: var(--s2); border-top: 1px solid rgba(43, 33, 28, .18); }
 .room { display: flex; flex-direction: column; }
 .room__btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
 .prices__note { max-width: 62ch; margin-top: var(--s4); font-size: 14px; opacity: .75; text-wrap: pretty; }
@@ -213,14 +213,14 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
   .have ul { grid-template-columns: repeat(4, 1fr); column-gap: var(--s3); margin-top: var(--s1); }
   .have li { padding: clamp(5px, 1.1vh, 11px) 0; font-size: 15px; }
 
-  .prices { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--g); }
-  .prices__list { grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--g); margin-top: 0; }
-  .room { min-height: 0; }
+  .prices { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-auto-rows: auto; row-gap: var(--g); }
+  /* четыре общие строки (фото, название, описание, цена), чтобы фото в ряду были одной высоты */
+  .prices__list { grid-template-rows: minmax(0, 1fr) auto auto auto; row-gap: 0; margin-top: 0; }
+  .room { display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .room__btn { min-height: clamp(36px, 5.4vh, 44px); padding: 0 clamp(12px, 3vw - 26px, 20px); }
   .prices h2 { font-size: min(clamp(2.4rem, 5.2vw, 5rem), 7.5vh); }
-  .room img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; object-position: 30% 70%; margin-bottom: clamp(10px, 2vh, 24px); }
+  .room img { --m: clamp(10px, 2vh, 24px); height: calc(100% - var(--m)); min-height: 0; aspect-ratio: auto; object-position: var(--x, 30%) 70%; margin-bottom: var(--m); }
   .room__what { margin-top: 4px; font-size: clamp(13.5px, 1.75vw - 8.9px, 15px); }
-  .room:not(:has(img)) { padding-top: clamp(8px, 1.6vh, 16px); }
   .prices__note { max-width: none; margin-top: 0; }
 
   .sauna { display: grid; align-items: center; }
@@ -232,13 +232,6 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
   .restaurant .lead { max-width: none; }
 
   .contacts__grid { gap: var(--g) var(--s3); margin: var(--g) 0; }
-}
-
-/* планшет на боку и узкое окно: колонки узкие, кнопка уходит под цену, поэтому цены выше экрана, зато фото целые */
-@media (min-width: 901px) and (max-width: 1279px) and (min-height: 600px) {
-  .prices { height: auto; min-height: calc(100svh - var(--bar)); }
-  .prices__list { grid-template-rows: auto auto; }
-  .room img { flex: none; aspect-ratio: 4 / 3; }
 }
 
 /* шапка с меню-листом: телефон, планшет и узкое окно, где пункты уже не влезают */
