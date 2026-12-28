@@ -52,11 +52,13 @@ if (picked) {
   mark.className = 'book__mark';
   mark.setAttribute('role', 'status');
   let shown = '', queued = false, moved = [];
+  const full = (e) => /не\s+нашли\s+свободных/i.test(e.textContent);
   const find = () => {
     queued = false;
     const list = document.querySelector('[data-tid="modal-content"]');
     const names = list ? [...list.querySelectorAll('div, span, h2, h3')].filter((e) => !e.children.length && e.textContent.length < 140 && anyRoom.test(e.textContent.trim())) : [];
-    const now = names.map((e) => e.textContent).join('|');
+    // «не нашли свободных» появляется на миг позже названия номера, поэтому следим и за ним
+    const now = names.length ? full(list) + names.map((e) => e.textContent).join('|') : '';
     if (now === shown) return;
     shown = now;
     mark.remove();
@@ -64,6 +66,15 @@ if (picked) {
     moved = [];
     if (!names.length) return;
     const by = (re) => re && names.find((e) => re.test(e.textContent.trim()));
+    // занято вообще всё: Контур вместо списка показывает календарь одного номера, подсказываем, где выбрать свой
+    if (full(list)) {
+      if (by(picked[1])) return;
+      mark.textContent = `Выберите здесь «${picked[0]}», и\u00a0календарь покажет его свободные дни`;
+      let box = names[0];
+      while (!full(box.parentElement)) box = box.parentElement;
+      box.before(mark);
+      return;
+    }
     const exact = by(picked[1]), similar = exact ? null : by(picked[2]);
     mark.textContent = exact ? 'Вы выбрали этот номер'
       : `Номера «${picked[0]}» на\u00a0эти даты нет. ${similar ? 'Есть похожий' : 'Вот что свободно'}:`;
