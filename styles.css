@@ -24,9 +24,9 @@ body { background: var(--cream); color: var(--ink); font: 400 clamp(15px, 1.1vw,
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
-/* скругление фото: просьба босса 08.12, отступ от IMG-04 */
+/* скругление фото */
 .rooms__photos img, .room img, .spa img, .restaurant__photos img, .halls__photos img, .map img { border-radius: var(--r); }
-/* мягкая тёплая тень на светлых блоках (вариант 2, выбрал босс 08.12); в ресторане на тёмном не видна, на первом экране не нужна */
+/* мягкая тёплая тень на светлых блоках; в ресторане на тёмном не видна, на первом экране не нужна */
 .rooms__photos img, .room img, .spa img, .halls__photos img, .map img { box-shadow: 0 2px 4px rgba(60, 30, 20, .06), 0 12px 24px rgba(60, 30, 20, .10), 0 32px 64px rgba(60, 30, 20, .14); }
 
 h2 { font: 400 clamp(2.4rem, 5.2vw, 5rem)/0.92 "Lora", Georgia, serif; letter-spacing: -0.03em; text-wrap: balance; hyphens: none; }
