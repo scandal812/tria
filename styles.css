@@ -275,6 +275,7 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 
 /* шапка с меню-листом: телефон, планшет и узкое окно, где пункты уже не влезают */
 @media (max-width: 1180px) {
+  .room h3 { font-size: 1.1rem; } .room__price { font-size: 1rem; } /* «Люкс, 2 комнаты» и цена с «от» в одну строку */
   .bar__info, .nav { display: none; }
   .bar__call { display: flex; }
   .place { display: block; }
@@ -288,6 +289,7 @@ h3 { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.05 "Lora", Georgia, serif; letter-
 
 /* планшет и телефон */
 @media (max-width: 900px) {
+  .room h3 { font-size: 1.25rem; } .room__price { font-size: 1.05rem; }
   :root { --bar: 64px; --s6: 72px; }
   .bar { gap: var(--s2); }
   .bar__cta { min-height: 44px; padding: 0 20px; font-size: 14px; }
